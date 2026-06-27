@@ -1,0 +1,71 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cart</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}" />
+  </head>
+  <body>
+    <div id="root">
+      <header>
+        <h1>CART</h1>
+      </header>
+      <section id="main">
+        <div id="head">
+          <p>Product</p>
+          <p>Add Cart</p>
+          <p>Price</p>
+        </div>
+        <div id="products">
+          {% for i in products %}
+          <div class="pImg">{{i.productImg}}</div>
+          <p>{{i.productName}}</p>
+          <div>
+            <a href={% url "addItem" i.pId %}><button>+</button></a>
+          </div>
+          <div id="price">
+            <p>₹</p>
+            <p>{{i.productPrice}}</p>
+          </div>
+          {% endfor %}
+        </div>
+      </section>
+      <section id="cart">
+        <div>
+          <a href="/clear/"><button>x Remove All</button></a>
+        </div>
+        <div id="head">
+          <p>Product</p>
+          <p>Quantity</p>
+          <p>Price</p>
+        </div>
+        <div id="cartProducts">
+        {% for item in cartItems %}
+          <div class="product">
+            <div>
+              <a href={% url "removeItem" item.pId %}><button>x</button></a>
+            </div>
+            <div class="pImg">{{item.productImg}}</div>
+            <p>{{item.productName}}</p>
+            <div>{{item.productQuan}}</div>
+            <div id="price">
+              <p>₹</p>
+              <p>{{item.totalPrice}}</p>
+            </div>
+          </div>
+        {% endfor %}
+        </div>
+        {% if cartItems %}
+        <div id="grandTotal">
+          <p>Grand Total:₹{{grandTotal}}</p>
+        </div>
+        {% endif %}
+      </section>
+      <footer>
+        <div>©️2026 SAM CART. All Rights Reserved.</div>
+      </footer>
+    </div>
+  </body>
+</html>
